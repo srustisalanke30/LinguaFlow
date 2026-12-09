@@ -208,6 +208,30 @@
     </script>
 
 
+    <script>
+    function handleRecordingFailure(message) {
+        if (active) {
+            document.getElementById('stop').click();
+        }
+
+        document.getElementById('status').textContent =
+            message;
+    }
+
+    window.addEventListener('offline', function () {
+        handleRecordingFailure(
+            'Internet connection lost. Please reconnect and try again.'
+        );
+    });
+
+    window.addEventListener('online', function () {
+        document.getElementById('status').textContent =
+            'Connection restored. You can start recording again.';
+    });
+    </script>
+
+
+
 </body>
 
 </html>
