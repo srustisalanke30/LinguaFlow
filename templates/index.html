@@ -120,7 +120,14 @@
             <h2>Live transcription</h2>
             <p>Speak naturally in English, Hindi or a mixture. Text arrives in short batches.</p><label
                 for="title">Session title</label><input id="title" placeholder="e.g. Project discussion"><label
-                for="text">Transcript</label><textarea id="text" placeholder="Your words will appear here…"></textarea>
+                for="text">Transcript</label><textarea id="text" placeholder="Your words will appear here…"></textarea><div id="transcriptStats"
+     style="display:flex; justify-content:space-between;
+     font-size:13px; color:#60756e; margin:8px 0 16px;">
+
+    <span id="wordCount">Words: 0</span>
+    <span id="charCount">Characters: 0</span>
+
+</div>
             <div><button id="start">Start recording</button><button id="stop" class="secondary"
                     disabled>Stop</button><button id="save">Save transcript</button><button type="button"
                     onclick="downloadTranscript()">
@@ -173,6 +180,33 @@
         URL.revokeObjectURL(url);
     }
     </script>
+
+
+    <script>
+    function updateTranscriptStats() {
+        const text = document.getElementById('text').value;
+        const trimmed = text.trim();
+
+        const words = trimmed
+            ? trimmed.split(/\s+/).length
+            : 0;
+
+        document.getElementById('wordCount').textContent =
+            'Words: ' + words;
+
+        document.getElementById('charCount').textContent =
+            'Characters: ' + text.length;
+    }
+
+    document.getElementById('text').addEventListener(
+        'input', updateTranscriptStats
+    );
+
+    setInterval(updateTranscriptStats, 500);
+
+    updateTranscriptStats();
+    </script>
+
 
 </body>
 
